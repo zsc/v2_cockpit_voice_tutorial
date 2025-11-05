@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>先进汽车座舱语音助手（语音进语音出 + 视觉）</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item active" >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">先进汽车座舱语音助手（语音进语音出 + 视觉）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第一章：项目概览、目标与关键绩效指标 (KPI)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 02: 需求冻结与测试计划</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 03: 音频 I/O & 全双工底座（AEC/NS/AGC）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 4 章 — VAD/端点检测/打断（Barge-in）：交互的脉搏</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第五章：说话人技术与音区识别——在嘈杂座舱中实现“听声辨位”与“因人而异”</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">`chapter06.md` — 核心模型总览：语音→(文字夹杂)→语音 + 视觉</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 07 — 流式建模与解码器工程：从理论到车规级部署</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第八章：生成式对话、Back-channel、情感与人格</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第九章：语义层：意图识别、槽填充与拒识（OOD）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 10 — 多模态输入：车内视觉与自驾系统</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第十一章 — 屏幕联动与长时记忆：从瞬时反馈到永久回忆</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第十二章：车控闭环——从意图到执行的“最后一公里”</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 13 — LBS/卫星定位与地图检索：让语音助手知晓时空</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter14.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第十四章：来电处理与媒体/通话桥接</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter15.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第十五章：多语言/方言与 IPA 兜底（含合规）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter16.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第十六章：后排娱乐系统（RSE）打通：驾驭分布式座舱交互</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter17.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 17 — 网络搜索与知识库（RAG）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter18.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 18 章：训练数据工程与评测基建</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter19.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第十九章：端边云 Serving 与平台工程</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter20.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 20 — 安全、隐私与合规：构建可信赖的座舱智能</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter21.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 21 — 端到端测试、路测与上线运营：从实验室到公路</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <p>下面是教程的 <strong>index.md</strong> 草案（章节列表 + 小节列表 + 全局时间线 + 功能到章节映射）。如果方向对，我将据此展开后续各章。</p>
+<hr />
+<h1 id="_1">先进汽车座舱语音助手（语音进语音出 + 视觉）</h1>
+<p><strong>面向 AI Scientist 与中厂 Infra 工程师的生产级实战教程</strong>
+<strong>Repo 结构</strong>：<code>index.md</code> + <code>chapter01.md</code> + <code>chapter02.md</code> + …</p>
+<hr />
+<h2 id="_2">读者画像 &amp; 先修要求</h2>
+<ul>
+<li>读者：语音/多模态模型研究者、边缘侧/车载推理与平台工程师、车机中台/端云协同工程师、HMI 交互设计工程师。</li>
+<li>先修：Python/C++/Rust 至少一种；容器化与流式 RPC（gRPC/QUIC）；基础深度学习与语音栈（VAD/EC/ASR/TTS/SD）；Linux/Android Automotive 或 QNX 基础。</li>
+</ul>
+<hr />
+<h2 id="24">全局时间线（建议 24 周，可按团队规模压缩/展开）</h2>
+<p>| 阶段               |      周数 | 里程碑 (Exit Criteria)                        | 主要产物                                    |</p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th style="text-align: right;">周数</th>
+<th>里程碑 (Exit Criteria)</th>
+<th>主要产物</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0 立项与合规基线</td>
+<td style="text-align: right;">W1–W2</td>
+<td>需求冻结、KPI 定义、数据合规清单完成</td>
+<td><code>chapter01–02</code> 初稿、风险登记表</td>
+</tr>
+<tr>
+<td>P1 低延迟音频与全双工底座</td>
+<td style="text-align: right;">W3–W6</td>
+<td>AEC+NS+AGC 稳定；&lt;180 ms 端到端 TTS 首音；可打断/免唤醒原型</td>
+<td><code>chapter03–05</code> 代码雏形</td>
+</tr>
+<tr>
+<td>P2 核心语音进语音出模型</td>
+<td style="text-align: right;">W6–W10</td>
+<td>S→(T)→S 流式模型首版；并行输入/输出头工作；back-channel 生成</td>
+<td><code>chapter06–08</code> 原型与权重</td>
+</tr>
+<tr>
+<td>P3 说话人与社仪</td>
+<td style="text-align: right;">W9–W14</td>
+<td>diarization/声纹注册闭环；多用户不打断策略上线</td>
+<td><code>chapter05</code> &amp; <code>chapter09</code></td>
+</tr>
+<tr>
+<td>P4 多模态/车控/屏联动</td>
+<td style="text-align: right;">W12–W16</td>
+<td>摄像头/AV 栈接口贯通；车窗/座椅/HVAC 控制闭环；UI 联动</td>
+<td><code>chapter10–12</code></td>
+</tr>
+<tr>
+<td>P5 多语言/方言/IPA 兜底</td>
+<td style="text-align: right;">W14–W20</td>
+<td>中方言+英日欧主要语言 90% 任务通过；IPA Fallback 生效</td>
+<td><code>chapter15</code></td>
+</tr>
+<tr>
+<td>P6 记忆/RAG/LBS</td>
+<td style="text-align: right;">W16–W20</td>
+<td>长时记忆可查；相册拍照与回忆；在线搜索与地图闭环</td>
+<td><code>chapter11</code> &amp; <code>chapter13</code> &amp; <code>chapter17</code></td>
+</tr>
+<tr>
+<td>P7 试运营与验收</td>
+<td style="text-align: right;">W20–W24</td>
+<td>1k+ 小时车内路测稳定；SLA/隐私审计通过；灰度发布</td>
+<td><code>chapter18–21</code> 文档与SLA</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>关键 KPI：轮次响应延迟 P50/P95、打断恢复时间、ASR/TTS 主客观指标、拒识准确率、车控成功率、方言任务通过率、长时记忆命中率、路测稳定性（崩溃率/回退率）。</p>
+</blockquote>
+<hr />
+<h2 id="_3">功能到章节映射（速查）</h2>
+<p>| 需求/能力                                                | 章节                                  |</p>
+<table>
+<thead>
+<tr>
+<th>需求/能力</th>
+<th>章节</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>语音进语音出（含文字夹杂增强）+ 并行 I/O 头、全双工</td>
+<td><strong>chapter06, chapter07, chapter08</strong></td>
+</tr>
+<tr>
+<td>Echo Cancellation / 免唤醒 / 打断（barge-in）/ back-channel</td>
+<td><strong>chapter03, chapter04, chapter08</strong></td>
+</tr>
+<tr>
+<td>说话人分离 &amp; 音区定位 &amp; 声纹注册/鉴别（含活体/防伪）</td>
+<td><strong>chapter05</strong></td>
+</tr>
+<tr>
+<td>多模态：车内摄像头、与自驾/ADAS 栈互动</td>
+<td><strong>chapter10</strong></td>
+</tr>
+<tr>
+<td>车控：车窗/座椅/HVAC/灯等</td>
+<td><strong>chapter12</strong></td>
+</tr>
+<tr>
+<td>屏联动：信息展示、听写回显、反馈</td>
+<td><strong>chapter11</strong></td>
+</tr>
+<tr>
+<td>长时记忆与相册回忆/拍照</td>
+<td><strong>chapter11</strong></td>
+</tr>
+<tr>
+<td>人格设定与音色捏造</td>
+<td><strong>chapter08, chapter09</strong></td>
+</tr>
+<tr>
+<td>后排娱乐系统打通</td>
+<td><strong>chapter16</strong></td>
+</tr>
+<tr>
+<td>来电处理（桥接/静音/回声管理）</td>
+<td><strong>chapter14</strong></td>
+</tr>
+<tr>
+<td>外部声环境感知与疲劳关怀</td>
+<td><strong>chapter10, chapter09</strong></td>
+</tr>
+<tr>
+<td>意图识别与拒识（OOD）/社仪（不轻易打断）/自我认知</td>
+<td><strong>chapter09</strong></td>
+</tr>
+<tr>
+<td>多语言/方言 &amp; IPA 兜底（含合规）</td>
+<td><strong>chapter15</strong></td>
+</tr>
+<tr>
+<td>网络搜索与知识库（RAG）</td>
+<td><strong>chapter17</strong></td>
+</tr>
+<tr>
+<td>LBS/卫星定位/地图</td>
+<td><strong>chapter13</strong></td>
+</tr>
+<tr>
+<td>DevOps/Serving/观测/安全合规/评测</td>
+<td><strong>chapter18–21</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="chapter-list-section-list">章节目录（chapter list + section list）</h2>
+<h3 id="chapter01md-kpi">chapter01.md — 项目概览与目标/KPI</h3>
+<ol>
+<li>典型车内场景与交互剧本（前排/后排/多人）</li>
+<li>产品边界与自我知（能/不能做什么）</li>
+<li>成功标准：延迟/稳健/可用性/安全/合规</li>
+<li>风险与依赖（硬件、OS、中间件、第三方服务）</li>
+<li>架构总览与数据流（端—边—云）</li>
+<li>里程碑、代码结构、规范（代码风格/评审/文档）</li>
+</ol>
+<h3 id="chapter02md">chapter02.md — 需求冻结与测试计划</h3>
+<ol>
+<li>功能/非功能需求（SLO/SLA）</li>
+<li>指标体系与测评集定义（ASR/TTS/对话/车控/RAG/多语）</li>
+<li>数据闭环与试验设计（A/B、灰度、路测）</li>
+<li>隐私/安全/合规基线（采集、存储、删除、审核）</li>
+<li>回退/降级矩阵与“安全停机”策略</li>
+</ol>
+<h3 id="chapter03md-io-aecnsagc">chapter03.md — 音频 I/O &amp; 全双工底座（AEC/NS/AGC）</h3>
+<ol>
+<li>车内声学特性与麦阵拓扑（软件侧抽象）</li>
+<li>AEC 架构与参考信号路由（含 TTS 自回声消除）</li>
+<li>噪声抑制/自动增益/带宽管理（前后排差异）</li>
+<li>低延迟音频管线：ring buffer、零拷贝、时钟对齐</li>
+<li>端到端延迟预算与抖动控制</li>
+<li>工程实现：驱动到上层的 API 设计与可测试性</li>
+</ol>
+<h3 id="chapter04md-vadbargein">chapter04.md — VAD/端点检测/打断（Barge‑in）</h3>
+<ol>
+<li>Streaming VAD 模型与后处理</li>
+<li>端点策略（多语/方言/情绪/填充词鲁棒）</li>
+<li>打断与继续的状态机（TTS/ASR 协同）</li>
+<li>免唤醒词策略（时空/语义/社仪约束）</li>
+<li>评测：漏检/误检/对话节奏感指标</li>
+</ol>
+<h3 id="chapter05md">chapter05.md — 说话人技术与音区识别</h3>
+<ol>
+<li>Speaker diarization：传统 vs 神经分离（overlapped speech）</li>
+<li>声纹注册/鉴别流程（用户主动注册、隐私同意）</li>
+<li>活体检测与防重放（音乐/手机外放/录音攻击）</li>
+<li>音区（seat/空间）关联：阵列方向性与座位绑定</li>
+<li>多用户治理：轮次管理、礼貌不打断、舱内讨论模式</li>
+<li>安全策略：高风险命令的多因子确认</li>
+</ol>
+<h3 id="chapter06md">chapter06.md — 核心模型总览：语音→(文字夹杂)→语音 + 视觉</h3>
+<ol>
+<li>设计哲学：直达语音到语音，文字夹杂提升推理</li>
+<li>并行输入头（语音/视觉/上下文）与输出头（语音/屏幕）</li>
+<li>全双工解码边说边想、边听边改（带 AEC 协同）</li>
+<li>文本对齐/插入策略与多任务损失</li>
+<li>多模态融合：摄像头/车辆状态/地图上下文</li>
+<li>训练目标与蒸馏策略（从 LLM/ASR/TTS/AV 模型）</li>
+</ol>
+<h3 id="chapter07md">chapter07.md — 流式建模与解码器工程</h3>
+<ol>
+<li>流式编码器（conformer/transformer + chunk/causal）</li>
+<li>半双工→全双工演进：解码缓存与并行 beam</li>
+<li>端上/边缘推理调度（NPU/GPU/CPU 混部）</li>
+<li>资源受限下的量化/剪枝/蒸馏</li>
+<li>容错与重试（丢包、断网、低功耗）</li>
+</ol>
+<h3 id="chapter08md-backchannel">chapter08.md — 生成式对话与 back‑channel / 情感与人格</h3>
+<ol>
+<li>back‑channel（嗯/对/我在听）触发与节拍</li>
+<li>情感/语气建模（疲惫/焦虑/高兴等）</li>
+<li>人格系统与可控风格（系统提示、规范与约束）</li>
+<li>自我认知与托底回答（能力边界/安全拒识）</li>
+<li>生成对齐与安全（指令遵循/社仪/有害输出防护）</li>
+</ol>
+<h3 id="chapter09md-ood">chapter09.md — 语义层：意图识别、槽填充、拒识（OOD）</h3>
+<ol>
+<li>混合范式：端端对话模型 + 结构化意图抽取</li>
+<li>拒识/OOD 与不确定性估计（阈值/能量/温度）</li>
+<li>自动对话状态管理（DST）与任务型编排</li>
+<li>多用户多线程对话与 floor control</li>
+<li>与车控/地图/知识库的 API 契约</li>
+</ol>
+<h3 id="chapter10md">chapter10.md — 多模态输入：车内视觉 &amp; 自驾系统</h3>
+<ol>
+<li>驾驶行为与注意力：目光/头姿/打哈欠/分心检测</li>
+<li>舱内摄像头：身份确认/手势/手部目标</li>
+<li>与 ADAS/AV 的接口契约（场景理解/危险提醒）</li>
+<li>外部环境声学事件检测（警报/鸣笛/救护车）</li>
+<li>视觉-语音时序对齐与冲突仲裁</li>
+</ol>
+<h3 id="chapter11md">chapter11.md — 屏幕联动与长时记忆/相册</h3>
+<ol>
+<li>中控/仪表/后排屏 UI 协同与反馈设计</li>
+<li>语音+屏信息架构：可中断的可视回复</li>
+<li>长时记忆：工作记忆/情节记忆/语义记忆分层</li>
+<li>车载相机拍照与相册 recall（检索/审核/可撤销）</li>
+<li>隐私与可解释：记忆浏览/删除/导出</li>
+</ol>
+<h3 id="chapter12md-hvac">chapter12.md — 车控闭环（车窗/座椅/HVAC/灯）</h3>
+<ol>
+<li>车命令图谱与意图到动作映射</li>
+<li>总线/中间件抽象（不依赖具体 CAN/LIN）</li>
+<li>安全防护：二次确认/速率限制/条件执行</li>
+<li>失败回退与可观测性（命令回执/追踪）</li>
+</ol>
+<h3 id="chapter13md-lbs">chapter13.md — LBS/卫星定位与地图检索</h3>
+<ol>
+<li>GNSS/北斗与惯导融合的接口抽象</li>
+<li>地点/路线/实时路况查询与播报</li>
+<li>危险路段/限速/电子围栏提示</li>
+<li>离线地图/弱网退化策略</li>
+</ol>
+<h3 id="chapter14md">chapter14.md — 来电处理与媒体/通话桥接</h3>
+<ol>
+<li>来电识别/优先级/自动应答策略</li>
+<li>通话期间的自回声与双讲抑制</li>
+<li>车内多用户与通话音频的冲突管理</li>
+<li>录音/转写/合规提示</li>
+</ol>
+<h3 id="chapter15md-ipa">chapter15.md — 多语言/方言与 IPA 兜底（含合规）</h3>
+<ol>
+<li>语种覆盖策略与任务选择</li>
+<li>方言数据集获取与自建（采集/合规/标注）</li>
+<li>IPA 化与语音↔IPA↔文字对齐训练</li>
+<li>错误恢复与代码混合（code‑switching）</li>
+<li>语音合成的多音色/多语言一致性</li>
+</ol>
+<h3 id="chapter16md">chapter16.md — 后排娱乐系统打通</h3>
+<ol>
+<li>RSE 议与隔离（家长模式/内容限制）</li>
+<li>多屏会话与会话主导权切换</li>
+<li>影音控制与字幕/听障友好</li>
+</ol>
+<h3 id="chapter17md-rag">chapter17.md — 网络搜索与知识库（RAG）</h3>
+<ol>
+<li>在线搜索/抓取/缓存策略（车内弱网友好）</li>
+<li>检索增强生成：车规级缓存一致性</li>
+<li>引用与可核查性（可点击来源）</li>
+<li>私有知识库接入（手册/维保/配件）</li>
+</ol>
+<h3 id="chapter18md">chapter18.md — 训练数据工程与评测基建</h3>
+<ol>
+<li>数据治理：来源/许可/审计/匿名化</li>
+<li>语音对齐、说话人标注、情感标注流水线</li>
+<li>多模态与指令微调/偏好优化</li>
+<li>持续评测：离线集&amp;在线探针</li>
+</ol>
+<h3 id="chapter19md-serving">chapter19.md — 端边云 Serving 与平台工程</h3>
+<ol>
+<li>流式 RPC、优先级与多路复用（QUIC/gRPC）</li>
+<li>调度与资源编排（端上 NPU + 车机 SoC + 边缘）</li>
+<li>模型版本/灰度/回滚与兼容性</li>
+<li>观测：Tracing/Metrics/Logging/音频可视化</li>
+<li>弹性与断网容错（本地小模型回退）</li>
+</ol>
+<h3 id="chapter20md">chapter20.md — 安全、隐私与合规</h3>
+<ol>
+<li>声纹/人脸/置数据的处理边界</li>
+<li>内容安全/敏感操作授权/家长控制</li>
+<li>供应链与第三方 SDK 风险</li>
+<li>区域合规差异（示例：数据出境/语音采集告知）</li>
+</ol>
+<h3 id="chapter21md">chapter21.md — 端到端测试、路测与上线运营</h3>
+<ol>
+<li>仿真/回放/“巫师”测试与指标看板</li>
+<li>路测流程与事件回溯</li>
+<li>运营策略：召回/版本节奏/事故演练</li>
+<li>文档化与团队交接（SRE handbook）</li>
+</ol>
+<h3 id="a">附录 A — 术语、缩写与接口契约模板</h3>
+<h3 id="b">附录 B — 推荐数据集与开源组件清单（采集/审核注意事项）</h3>
+<h3 id="c">附录 C — 评测脚本与可视化工具（示例）</h3>
+<hr />
+<h2 id="_4">目录内各章交付物（每章末尾产出）</h2>
+<ul>
+<li><strong>设计文档</strong>（架构图/状态机/接口契约）</li>
+<li><strong>最小可运行代码</strong>（或伪代码 + API 草案）</li>
+<li><strong>评测集与指标面板</strong>（可复现）</li>
+<li><strong>运维与观测要点</strong>（SLO/SLA/报警）</li>
+</ul>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter1.html" class="nav-link next">第一章：项目概览、目标与关键绩效指标 (KPI) →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

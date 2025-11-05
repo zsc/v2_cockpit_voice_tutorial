@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>第十四章：来电处理与媒体/通话桥接</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">先进汽车座舱语音助手（语音进语音出 + 视觉）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第一章：项目概览、目标与关键绩效指标 (KPI)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 02: 需求冻结与测试计划</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 03: 音频 I/O & 全双工底座（AEC/NS/AGC）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 4 章 — VAD/端点检测/打断（Barge-in）：交互的脉搏</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第五章：说话人技术与音区识别——在嘈杂座舱中实现“听声辨位”与“因人而异”</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">`chapter06.md` — 核心模型总览：语音→(文字夹杂)→语音 + 视觉</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 07 — 流式建模与解码器工程：从理论到车规级部署</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第八章：生成式对话、Back-channel、情感与人格</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第九章：语义层：意图识别、槽填充与拒识（OOD）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 10 — 多模态输入：车内视觉与自驾系统</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第十一章 — 屏幕联动与长时记忆：从瞬时反馈到永久回忆</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第十二章：车控闭环——从意图到执行的“最后一公里”</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 13 — LBS/卫星定位与地图检索：让语音助手知晓时空</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter14.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第十四章：来电处理与媒体/通话桥接</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter15.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第十五章：多语言/方言与 IPA 兜底（含合规）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter16.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第十六章：后排娱乐系统（RSE）打通：驾驭分布式座舱交互</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter17.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 17 — 网络搜索与知识库（RAG）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter18.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 18 章：训练数据工程与评测基建</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter19.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第十九章：端边云 Serving 与平台工程</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter20.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 20 — 安全、隐私与合规：构建可信赖的座舱智能</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter21.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 21 — 端到端测试、路测与上线运营：从实验室到公路</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <p><a href="chapter13.html">上一章：chapter13.md - LBS/卫星定位与地图检索</a> | <a href="index.html">返回目录</a> | <a href="chapter15.html">下一章：chapter15.md - 多语言/方言与 IPA 兜底</a></p>
+<h1 id="_1">第十四章：来电处理与媒体/通话桥接</h1>
+<h2 id="_2">开篇段落</h2>
+<p>想象一个场景：你正驾驶在高速公路上，座舱内环绕着沉浸式音乐，语音助手刚刚为你规划好了一条避开拥堵的路线。此时，一通关键的商务电话打了进来；同时，后排的孩子正通过娱乐系统观看动画片。如何无缝地将这个最高优先级的通信事件融入复杂的座舱环境中，既不让驾驶员分心，也不粗暴地打断所有乘客的体验，是从“基础的蓝牙免提”迈向“智能通信枢纽”的分水岭。本章将深入剖析车载语音系统处理电话呼入、通话中音频流管理、多用户冲突仲裁以及相关增值功能的端到端生产级方案。学完本章，你将能设计并实现一个技术稳健、体验优雅、合规严谨的车载通信系统，它不仅能接打电话，更能智能地管理整个座舱的声学环境。</p>
+<h2 id="141">14.1 来电识别、优先级与自动应答策略</h2>
+<p>电话呼叫是典型的抢占式、高优先级事件。系统的首要任务是可靠、低延迟地捕获该事件，并驱动整个座舱的交互状态进行优雅切换。</p>
+<h3 id="1411">14.1.1 信号链路：从蓝牙协议到系统事件</h3>
+<p>一切始于手机与车机之间的蓝牙连接。<strong>免提规范 (Hands-Free Profile, HFP)</strong> 定义了通信的语言。当电话呼入时，一个精确的事件序列通过 HFP 链路传递：</p>
+<ol>
+<li><strong>特征协商 (AT+BRSF)</strong>: 在连接建立之初，车机（Audio Gateway, AG）和手机（Hands-Free Unit, HF）会交换彼此支持的功能，如呼叫等待、来电显示等。</li>
+<li><strong>振铃指示 (RING)</strong>: 手机向车机发送 <code>RING</code> AT 指令，车机收到后便知有来电。</li>
+<li><strong>来电信息 (AT+CLIP)</strong>: 如果协商过支持来电显示，手机会紧接着发送 <code>+CLIP: "138...", 129,...</code> 指令，其中包含来电号码和号码类型。</li>
+<li><strong>状态同步 (AT+CIND)</strong>: 通话过程中，手机会通过 <code>+CIND</code> 指令同步信号强度、电池电量等状态，这些信息可以在车机屏幕上显示。</li>
+</ol>
+<p>在软件架构中，这个流程被层层抽象：</p>
+<div class="codehilite"><pre><span></span><code><span class="o">+--------------+</span><span class="w">     </span><span class="o">+-------------------+</span><span class="w">     </span><span class="o">+---------------------+</span><span class="w">     </span><span class="o">+-----------------+</span><span class="w">     </span><span class="o">+-----------------------+</span>
+<span class="o">|</span><span class="w"> </span><span class="n">User</span><span class="s">&#39;s Phone | --&gt; | Bluetooth Chipset | --&gt; | Bluetooth HAL/Stack | --&gt; | Telephony Service | --&gt; | System Event Broker   |</span>
+<span class="s">| (HFP Profile)|     | (Firmware)        |     | (e.g., BlueZ, Fluoride) |  (Manages call state) |  (e.g., D-Bus, Binder)  |</span>
+<span class="s">+--------------+     +-------------------+     +---------------------+     +-----------------+     +----------+------------+</span>
+<span class="s">                                                                                                                |</span>
+<span class="s">                                                                                                                V</span>
+<span class="s">                                                                                                    +-----------------------+</span>
+<span class="s">                                                                                                    | Voice Assistant Agent |</span>
+<span class="s">                                                                                                    | (Subscribes to events)  |</span>
+<span class="s">                                                                                                    +-----------------------+</span>
+</code></pre></div>
+
+<p>Infra 工程师的核心工作是确保这条链路的稳定性和低延迟。任何一环的阻塞（如 HAL 驱动响应慢、系统服务进程繁忙）都将导致用户体验的明显下降（如手机响了很久车机才反应）。</p>
+<h3 id="1412">14.1.2 健壮的状态机与优先级管理</h3>
+<p>一个健壮的 <strong>有限状态机 (Finite State Machine, FSM)</strong> 是管理复杂交互的基石。除了基础状态，生产级系统需要考虑更多边界情况：</p>
+<ul>
+<li>
+<p><strong>状态定义扩展</strong>:</p>
+<ul>
+<li><code>IDLE</code>, <code>MEDIA_PLAYING</code>, <code>ASSISTANT_ACTIVE</code>, <code>NAVIGATION_PROMPTING</code></li>
+<li><code>RINGING</code>: 呼入振铃，等待用户操作。</li>
+<li><code>DIALING_OUT</code>: 主动呼出，等待对方接听。</li>
+<li><code>IN_CALL_ACTIVE</code>: 通话中，音频焦点在通话上。</li>
+<li><code>IN_CALL_HELD</code>: 通话保持，此时可以释放音频焦点给其他应用。</li>
+<li><code>IN_CALL_MUTED</code>: 通话中但麦克风静音。</li>
+</ul>
+</li>
+<li>
+<p><strong>高优先级事件处理</strong>: 安全是第一原则。</p>
+<ul>
+<li><strong>安全警报 (Safety Alert)</strong>: 如碰撞预警、盲区监测警报，拥有 <strong>绝对抢占权</strong>。无论 FSM 处于何种状态（包括 <code>IN_CALL_ACTIVE</code>），安全警报必须能立即打断并以最高音量播报。</li>
+<li><strong>电话 (Call)</strong>: 优先级仅次于安全警报，高于导航、媒体和语音助手。</li>
+</ul>
+</li>
+</ul>
+<h3 id="1413">14.1.3 上下文感知的自动应答策略引擎</h3>
+<p>与其提供简单的开关，不设计一个策略引擎，根据丰富的上下文动态决策。</p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># Pseudo-code for Auto-Answer Policy Engine</span>
+<span class="k">def</span> <span class="nf">should_auto_answer</span><span class="p">(</span><span class="n">call_info</span><span class="p">,</span> <span class="n">vehicle_context</span><span class="p">,</span> <span class="n">user_prefs</span><span class="p">):</span>
+    <span class="c1"># Rule 1: User explicitly disabled it</span>
+    <span class="k">if</span> <span class="n">user_prefs</span><span class="o">.</span><span class="n">auto_answer</span> <span class="o">==</span> <span class="s2">&quot;NEVER&quot;</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">False</span>
+
+    <span class="c1"># Rule 2: High-risk driving state</span>
+    <span class="k">if</span> <span class="n">vehicle_context</span><span class="o">.</span><span class="n">adas_level</span> <span class="o">&gt;=</span> <span class="mi">2</span> <span class="ow">and</span> <span class="n">vehicle_context</span><span class="o">.</span><span class="n">is_hands_on_wheel</span> <span class="o">==</span> <span class="kc">False</span><span class="p">:</span>
+        <span class="c1"># High ADAS level but driver is not attentive, safer to auto-answer</span>
+        <span class="k">return</span> <span class="kc">True</span>
+
+    <span class="c1"># Rule 3: Privacy consideration - passengers present</span>
+    <span class="k">if</span> <span class="n">vehicle_context</span><span class="o">.</span><span class="n">passenger_count</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">user_prefs</span><span class="o">.</span><span class="n">privacy_mode</span> <span class="o">==</span> <span class="s2">&quot;ENABLED&quot;</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">False</span> <span class="c1"># Suggest answering on handset or with headset</span>
+
+    <span class="c1"># Rule 4: Trusted caller</span>
+    <span class="k">if</span> <span class="n">call_info</span><span class="o">.</span><span class="n">caller_id</span> <span class="ow">in</span> <span class="n">user_prefs</span><span class="o">.</span><span class="n">trusted_contacts</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">user_prefs</span><span class="o">.</span><span class="n">auto_answer</span> <span class="o">==</span> <span class="s2">&quot;TRUSTED_ONLY&quot;</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">True</span>
+
+    <span class="c1"># Rule 5: Calendar integration</span>
+    <span class="k">for</span> <span class="n">event</span> <span class="ow">in</span> <span class="n">vehicle_context</span><span class="o">.</span><span class="n">calendar_events</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">event</span><span class="o">.</span><span class="n">is_conference_call</span> <span class="ow">and</span> <span class="n">event</span><span class="o">.</span><span class="n">matches</span><span class="p">(</span><span class="n">call_info</span><span class="o">.</span><span class="n">caller_id</span><span class="p">):</span>
+            <span class="k">return</span> <span class="kc">True</span>
+
+    <span class="c1"># Default to user&#39;s general setting</span>
+    <span class="k">return</span> <span class="n">user_prefs</span><span class="o">.</span><span class="n">auto_answer</span> <span class="o">==</span> <span class="s2">&quot;ALWAYS&quot;</span>
+</code></pre></div>
+
+<blockquote>
+<p><strong>Rule-of-Thumb</strong>: 状态机设计必须有明确的“回退”路径。例如，在通话中蓝牙意外断开，FSM 应能捕获 <code>BLUETOOTH_DISCONNECTED</code> 事件，并平滑地转移到 <code>IDLE</code> 状态，同时通知用户“通话已转移至手机”。</p>
+</blockquote>
+<h2 id="142">14.2 通话期间的自回声与双讲抑制</h2>
+<p>这是决定通话体验是“清晰可用”还是“嘈杂难忍”的核心技术。车内环境复杂（多反射面、高噪声），对信号处理算法提出了极高要求。</p>
+<h3 id="1421-aec">14.2.1 AEC 架构：从时域到频域，再到神经网络</h3>
+<p>传统的 <strong>时域 NLMS 算法</strong> 虽然经典，但在处理长达数百毫秒的车内回声路径时，计算量巨大且收敛速度慢。现代车载系统普遍采用更高效的方案：</p>
+<ul>
+<li>
+<p><strong>频域自适应滤波 (Frequency-Domain Adaptive Filters, FDAF)</strong>: 如 <strong>分割块频域自适应滤波 (PBFDAF)</strong>，它将时域信号通过 FFT 转换到频域，进行块处理，大大降低了计算复杂度。
+    $$
+\mathbf{W}_k(n+1) = \mathbf{W}_k(n) + \mu_k \frac{\mathbf{E}_k(n) \text{conj}(\mathbf{X}_k(n))}{P_k(n)}
+$$
+    其中，$k$ 是频点索引，$n$ 是块索引，$\mathbf{W}, \mathbf{E}, \mathbf{X}$ 分别是滤波器、误差和参考信号的频域表示，$P_k(n)$ 是输入信号的功率谱密度估计。</p>
+</li>
+<li>
+<p><strong>多麦克风 AEC 与波束形成 (Beamforming)</strong>: 车载系统通常有麦克风阵列。AEC 和 Beamforming 的结合有两种主流架构：</p>
+<ol>
+<li><strong>AEC-then-BF</strong>: 对每个麦克风通道独立进行 AEC，然后将处理后的信号送入波束形成器。优点是能为波束形成器提供更干净的输入，但计算量是单通道的 N 倍。</li>
+<li><strong>BF-then-AEC</strong>: 先进行波束形成，得到一个增强的单通道信号，再对其进行 AEC。计算量小，但如果回声路径与目标语音方向不同，波束形成器可能会抑制部分回声，使得 AEC 的参考信号与实际回声失配，影响性能。
+*   <strong>生产级选择</strong>：通常采用 <strong>AEC-then-BF</strong> 架构，尽管计算成本高，但效果更稳健。高端方案中还会使用多通道 AEC (M-AEC) 算法，联合优化所有通道。</li>
+</ol>
+</li>
+<li>
+<p><strong>神经回声消除 (Neural AEC)</strong>: 这是前沿方向。深度学习模型（如 CNN-LSTM 结构）可以直接学习从 [麦克风信号, 参考信号] 到 [洁净近端语音] 的映射。</p>
+<ul>
+<li><strong>优点</strong>: 对非线性失真（如扬声器破音）、双讲和背景噪声的处理能力远超传统算法。</li>
+<li><strong>挑战</strong>: 需要大量高质量的训练数据（覆盖各种车型、噪声、扬声器位置），计算资源消耗大（需要 NPU/DSP 硬件加速），且模型可能产生不易预测的“鬼影”或伪影。</li>
+</ul>
+</li>
+</ul>
+<h3 id="1422-double-talk-detection-dtd">14.2.2 双讲检测 (Double-Talk Detection, DTD) 的精细化</h3>
+<p>双讲期间错误地更新 AEC 滤波器是灾难性的。精确的 DTD 至关重要。</p>
+<ul>
+<li><strong>传统方法</strong>: 基于参考信号与麦克风信号的相性、能量比等统计特征。例如，Geigel 算法比较麦克风信号在某个窗口内的峰值是否远大于参考信号的峰值。</li>
+<li><strong>现代方法</strong>: 将 DTD 视为一个二分类问题，使用小型神经网络（或 GMM 模型）作为分类器，输入多种声学特征（如相干性、LPC 系数、能量），输出双讲概率。这使得 DTD 对噪声环境更加鲁棒。</li>
+</ul>
+<blockquote>
+<p><strong>Rule-of-Thumb</strong>: 永远不要相信 AEC 能消除 100% 的回声。一个完整的音频前端链路应该是：<strong>多通道 AEC -&gt; 残余回声抑制 (RES) -&gt; 噪声抑制 (NS) -&gt; 波束形成 (BF) -&gt; 自动增益控制 (AGC)</strong>。每个模块各司其职，协同工作。</p>
+</blockquote>
+<h2 id="143">14.3 车内多用户与通话音频的冲突管理</h2>
+<p>在多人乘坐的场景下，必须从系统层面设计一套清晰、可预测的音频仲裁机制。</p>
+<h3 id="1431-central-audio-policy-manager">14.3.1 中央音频策略管理器 (Central Audio Policy Manager)</h3>
+<p>这是系统的“交通警察”。它应该是一个独立的系统服务，所有需要发声的应用（电话、媒体、导航、助手、游戏等）都必须遵循它的规则。</p>
+<ul>
+<li><strong>API 设计</strong>:<ul>
+<li><code>requestAudioFocus(client_id, stream_type, priority, focus_gain_type)</code>: 请求焦点。<code>focus_gain_type</code> 可以是 <code>GAIN</code> (独占), <code>GAIN_TRANSIENT</code> (短暂独占), <code>GAIN_TRANSIENT_MAY_DUCK</code> (可压低其他声音)。</li>
+<li><code>abandonAudioFocus(client_id)</code>: 释放焦点。</li>
+<li><code>registerPolicyProvider(provider)</code>: 允许 ADAS 等高优模块注册自定义策略。</li>
+</ul>
+</li>
+<li><strong>音频分区 (Audio Zoning)</strong>: 管理器内部维护一个数据结构，描述每个物理区域（如前排、后排左/右）的音频状态和焦点归属。</li>
+<li><strong>实现参考</strong>: 可参考 Android 的 <code>CarAudioManager</code> 和 <code>AudioFlinger</code> 的设计哲学，但在车载场景下，需要对区域管理和安全优先级做更强的定制。</li>
+</ul>
+<h3 id="1432">14.3.2 详细的冲突解决矩阵</h3>
+<p>| 场景 | 驾驶员区状态 | 乘客区（后排）状态 | 触发事件 | 系统响应（前排/后排） |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">场景</th>
+<th style="text-align: left;">驾驶员区状态</th>
+<th style="text-align: left;">乘客区（后排）状态</th>
+<th style="text-align: left;">触发事件</th>
+<th style="text-align: left;">系统响应（前排/后排）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>1. 驾驶员通话</strong></td>
+<td style="text-align: left;">空闲/媒体</td>
+<td style="text-align: left;">播放电影（扬声器）</td>
+<td style="text-align: left;">驾驶员接听电话</td>
+<td style="text-align: left;"><strong>前排</strong>: 暂停媒体，播放通话音频。<br><strong>后排</strong>: 电影静音/暂停，屏幕提示“驾驶员通话中”。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>2. 后排通话</strong></td>
+<td style="text-align: left;">导航播报</td>
+<td style="text-align: left;">空闲</td>
+<td style="text-align: left;">后排乘客通过车载系统拨打电话</td>
+<td style="text-align: left;"><strong>前排</strong>: 导航播报正常。<br><strong>后排</strong>: 电话音频通过后排扬声器或配对的耳机播放。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>3. 全局高优事件</strong></td>
+<td style="text-align: left;">通话中</td>
+<td style="text-align: left;">播放电影（耳机）</td>
+<td style="text-align: left;"><strong>碰撞预警</strong></td>
+<td style="text-align: left;"><strong>前排</strong>: 通话音量被压低，高音量播报预警。<br><strong>后排</strong>: 耳机内音频被压低，高音量播报预警。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>4. 乘客与助手交互</strong></td>
+<td style="text-align: left;">通话中</td>
+<td style="text-align: left;">空闲</td>
+<td style="text-align: left;">乘客说“你好，助手”</td>
+<td style="text-align: left;"><strong>前排</strong>: 无响应。<br><strong>后排</strong>: 在后排屏幕显示“驾驶员通话中，请稍候”；或若乘客佩戴了连接到系统的耳机，则通过耳机进行私密对话。</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Rule-of-Thumb</strong>: 设计音频策略时，<strong>可预测性</strong> 比 <strong>过度智能</strong> 更重要。用户需建立一个稳定的心智模型，知道在什么情况下会发生什么。避免“惊喜”，尤其是在驾驶场景中。</p>
+</blockquote>
+<h2 id="144">14.4 录音、转写与合规</h2>
+<p>这是一个强大的差异化功能，但也是一个法律雷区。技术实现与合规设计必须同步进行，缺一不可。</p>
+<h3 id="1441">14.4.1 技术实现：双轨处理与实时转写</h3>
+<ul>
+<li><strong>双轨音频捕获</strong>: 在音频管线的 <strong>AEC 之后，混合之前</strong>，将近端洁净语音流（<code>near-end</code>）和远端音频流（<code>far-end</code>）分别导出。这是实现高质量录音和准确转写的关键。</li>
+<li><strong>实时流式转写</strong>:<ol>
+<li>将 <code>near-end</code> 和 <code>far-end</code> 两条音频流通过 gRPC 双向流式接口，实时推送到 ASR 服务。</li>
+<li>ASR 服务需要支持多通道输入，并进行 <strong>说话人日志 (Speaker Diarization)</strong>。由于输入就是分离好的两路，这里的 diarization 任务被大大简化，只需为两个流打上 <code>驾驶员</code> 和 <code>对方</code> 的标签即可。</li>
+<li>ASR 服务将带有时间戳和说话标签的转写结果流式返回给车机，UI 实时渲染成对话气泡格式。</li>
+</ol>
+</li>
+</ul>
+<h3 id="1442-ui">14.4.2 合规设计：从UI到数据生命周期</h3>
+<p>合规不是一个功能，而是一个贯穿始终的原则。</p>
+<ul>
+<li><strong>不可绕过的同意流程 (Consent Flow)</strong>:<ul>
+<li><strong>首次启用</strong>: 必须是多步确认。第一步是功能介绍，第二步是简明扼要的隐私风险提示，第三步是链接到完整隐私政策，并提供清晰的 <code>[同意并开启]</code> 和 <code>[取消]</code> 按钮。</li>
+<li><strong>通话前触发</strong>: 用户需主动通过语音（如“录下这通电话”）或屏幕按钮触发。严禁“默认开启”或“自动录音”的设置。</li>
+<li><strong>双向告知义务 (Two-Party Consent)</strong>: 这是合规的重中之重。在录音开始的瞬间，系统必须自动向通话线路中注入一段清晰的语音提示，如“本次通话将被录音”。这段提示音必须让 <strong>电话另一端的人</strong> 也能清楚听到。</li>
+</ul>
+</li>
+<li><strong>持续且明确的状态指示</strong>:<ul>
+<li>在车机屏幕的全局态栏，必须有一个不可被任何UI覆盖的、醒目的录音/转写图标（如闪烁的红点）。</li>
+<li>在通话界面，也必须有明确的文字提示“正在录音/转写”。</li>
+</ul>
+</li>
+<li><strong>完整的数据生命周期管理</strong>:<ul>
+<li><strong>存储</strong>: 所有录音文件在本地必须使用强加密（如 AES-256）存储，密钥由用户的账户或设备硬件安全模块管理。</li>
+<li><strong>访问</strong>: 用户必须能在车机上直接、方便地访问、播放、导出和删除所有录音记录。删除必须是物理删除，不可恢复。</li>
+<li><strong>传输</strong>: 若提供云同步功能，必须再次获得用户单独同意，并全程使用 TLS 1.3 等协议加密传输。</li>
+<li><strong>合规审计</strong>: 系统日志需要记录每一次录音的触发、用户的同意凭证和告知动作，以备审计。</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p><strong>Rule-of-Thumb</strong>: 法务先行。在编写任何录音/转写相关代码之前，法务团队必须基于目标市场的法律（如欧盟GDPR、美国加州CCPA/CPRA、中国PIPL）给出份详细的合规需求文档（PRD），开发和测试都必须严格遵守。</p>
+</blockquote>
+<h2 id="_3">本章小结</h2>
+<p>本章详细拆解了车载电话系统的复杂性，将其从一个简单的功能模块提升为一个智能的通信管理中枢。</p>
+<ul>
+<li>我们从 <strong>HFP 协议和系统事件链路</strong> 出发，建立了可靠的来电感知基础。</li>
+<li>深入探讨了通话质量的保障核心技术，对比了从 <strong>传统 FDAF 到前沿神经 AEC</strong> 的演进路径，并强调了 <strong>精细化双讲检测</strong> 的重要性。</li>
+<li>设计了基于 <strong>中央音频策略管理器</strong> 的多用户冲突解决方案，通过优先级和音频分区实现了复杂场景下的优雅仲裁。</li>
+<li>最后，我们为录音和转写这一敏感功能制定了从技术实现到法律合规的 <strong>双保险方案</strong>，强调了用户同意和数据管理的极端重要性。</li>
+</ul>
+<p>一个成功的车载通话系统，是底层信号处理、中层系统架构和顶层交互/合规设计的完美结合，它在提供便利的同时，必须坚守安和隐私的底线。</p>
+<h2 id="gotchas">常见陷阱与错误 (Gotchas)</h2>
+<ol>
+<li><strong>AEC 参考信号路由错误</strong>: 在复杂的音频系统中，将错误的音频流（如媒体音乐、导航语音）送入 AEC 的参考输入端。这会导致 AEC 试图消除一个不相关的信号，结果是完全不消回声，或者错误地抑制了用户语音。<ul>
+<li><strong>调试技巧</strong>: 使用 <code>adb shell dumpsys media.audio_flinger</code> (Android) 或类似工具，检查音频混音器的路由表。在音频 HAL 层添加详细的日志，打印每个输入/输出流的元数据（如 <code>usage</code>, <code>content_type</code>），确保送入 AEC 参考端口的流的确是 <code>USAGE_VOICE_COMMUNICATION</code> 的下行数据。</li>
+</ul>
+</li>
+<li><strong>双讲检测过于敏感或迟钝</strong>: 过于敏感的 DTD 会在近端用户稍微大声说话时就冻结 AEC 更新，导致 AEC 无法跟踪变化的声学环境，回声逐渐泄漏；过于迟钝的 DTD 则会在双讲时导致滤波器发散，产生刺耳的啸叫声。<ul>
+<li><strong>调试技巧</strong>: 建立一个包含大量双讲、近端单讲、远端单讲片段的评测集。离线评估 DTD 的准确率、召回率和 F1-score。在路测中，记录 DTD 的决策日志，并与录音文件进行比对分析。</li>
+</ul>
+</li>
+<li><strong>忽略蓝牙协议的兼容性</strong>: HFP 有多个版本，不同手机厂商的实现也存在细微差异。只针对某几款主流手机进行测试，可能导致在用户使用冷门或老旧手机时出现连接失败、来电信息乱码、无法挂断等问题。<ul>
+<li><strong>调试技巧</strong>: 建立一个覆盖广泛的手机兼容性测试矩阵（覆盖不同品牌、型号、操作系统版本）。使用蓝牙协议分析仪（如 Ellisys）抓取和分析 HFP 通信的空中包，定位不兼容的 AT 指令或时序问题。</li>
+</ul>
+</li>
+<li><strong>合规提示音被系统其他声音覆盖</strong>: 在录音开始时播放的“本次通话将被录音”提示音，如果其音频流的优先级不够高，可能会被同时播放的媒体音乐或其他系统提示音压低甚至覆盖，导致远端用户听不见，从而造成事实上的合规漏洞。<ul>
+<li><strong>调试技巧</strong>: 将合规提示音定义为一种特殊的、优先级仅次于安全警报的音频流。在音频策略管理器中硬编码规则，确保该提示音播放时，会 <code>duck</code> (压低) 或 <code>pause</code> (暂停) 所有其他非通话音频流。</li>
+</ul>
+</li>
+</ol>
+<hr />
+<p><a href="chapter13.html">上一章：chapter13.md - LBS/卫星定位与地图检索</a> | <a href="index.html">返回目录</a> | <a href="chapter15.html">下一章：chapter15.md - 多语言/方言与 IPA 兜底</a></p>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter13.html" class="nav-link prev">← Chapter 13 — LBS/卫星定位与地图检索：让语音助手知晓时空</a><a href="chapter15.html" class="nav-link next">第十五章：多语言/方言与 IPA 兜底（含合规） →</a></nav>
+        </main>
+    </div>
+</body>
+</html>
